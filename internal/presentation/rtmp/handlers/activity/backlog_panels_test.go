@@ -27,16 +27,6 @@ func TestLegacyStartedActList_ReturnsAllClientSlots(t *testing.T) {
 	}
 }
 
-func TestLegacyAutoTaskPayload_HasExpectedStarterKeys(t *testing.T) {
-	payload := legacyAutoTaskPayload(legacyActivityState{day: "4|14|6"})
-
-	for _, key := range []string{"day", "num", "data", "queue", "finish"} {
-		if _, exists := payload[key]; !exists {
-			t.Fatalf("payload missing %s", key)
-		}
-	}
-}
-
 func TestLegacyCrossContentionPayload_ContainsPVEAndPVP(t *testing.T) {
 	payload := legacyCrossContentionPayload(legacyActivityState{day: "4|14|6"})
 

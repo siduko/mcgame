@@ -225,3 +225,11 @@ Special item RPCs: `changeNameByCard`, `changeCharSex`, `useGoodCard`, `useWeddi
 Temp bag rewards: effect handlers can set `TempBagItems` in result, dispatched as `warnTemporaryBag` callback.
 
 Research: `docs/research/2026-04-08_01_USEITEM_HYBRID_ARCHITECTURE_RESEARCH.md`
+
+## Newbie gift bags (2918-2923), added 2026-12-31
+
+- Symptom: opening a newbie bag returned `cannot use item` because `data.data_tbl_item_award` had no rows.
+- Fix is data only: `supabase/seeds/data_tbl_item_award.sql` (64 rows). The contents are our own design, not recovered original data.
+- Every row is `{"guaranteed": true}`; each bag from level 1 to 40 also grants the next one. The level 1 bag grants the class-neutral starter equipment set (no weapon).
+- Gamedata is cached at startup: restart the server after editing awards (connected clients must log in again).
+- Other type 550/508 boxes without award rows still fail the same way (for example 3195), except description-based pet boxes and pet bags.
