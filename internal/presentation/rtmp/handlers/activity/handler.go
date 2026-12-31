@@ -64,6 +64,7 @@ type Handler struct {
 	logger           *zap.Logger
 	rewardStates     sync.Map
 	sendCombineMu    sync.Mutex
+	taskSweepMu      sync.Mutex
 	sendCombineBuy   map[int64]map[string]int
 	rtmpServer       *rtmp.Server
 	startedActSvc    *appactivity.StartedActivityService
@@ -161,6 +162,7 @@ func (h *Handler) RegisterHandlers(dispatcher *rtmp.RPCDispatcher) {
 	dispatcher.Register("getPointAward", h.GetPointAward)
 	dispatcher.Register("searchGameGift", h.SearchGameGift)
 	dispatcher.Register("getShopAward", h.GetShopAward)
+	h.registerTaskSweepHandlers(dispatcher)
 	dispatcher.Register("checkDoubleExpTime", h.CheckDoubleExpTime)
 	dispatcher.Register("getTodayOnlineTime", h.GetTodayOnlineTime)
 	dispatcher.Register("takeNewGift", h.TakeNewGift)

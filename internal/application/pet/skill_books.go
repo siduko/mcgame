@@ -89,6 +89,9 @@ func (s *Service) LearnSkillFromBook(ctx context.Context, charID int64, petID in
 
 	skillTemplate := s.resolvePetSkillBookSkill(bookTemplate)
 	if skillTemplate == nil {
+		skillTemplate = s.pickListedPetSkill(p, bookTemplate)
+	}
+	if skillTemplate == nil {
 		return nil, newPetSkillBookError(PetSkillBookFailureBook, remainingStack, nil)
 	}
 

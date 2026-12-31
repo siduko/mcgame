@@ -21,9 +21,11 @@ type questStartItemGrant struct {
 }
 
 var questStartItemGrants = map[int][]questStartItemGrant{
+	19:   {{templateID: 430, amount: 1}},
 	160:  {{templateID: 335, amount: 1}},
 	162:  {{templateID: 515, amount: 1}},
 	164:  {{templateID: 517, amount: 1}},
+	180:  {{templateID: 531, amount: 1}},
 	4671: {{templateID: 2263, amount: 1}},
 	7667: {{templateID: 4843, amount: 1}},
 }

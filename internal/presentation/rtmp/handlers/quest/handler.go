@@ -60,6 +60,8 @@ func (h *Handler) RegisterHandlers(dispatcher *rtmp.RPCDispatcher) {
 	dispatcher.Register("finishQuest", h.FinishQuest)
 	dispatcher.Register("getLoopQuestStartTime", h.GetLoopQuestStartTime)
 	dispatcher.Register("canQuest", h.CanQuest)
+	dispatcher.Register("autoHuntSpot", h.AutoHuntSpot)
+	dispatcher.Register("autoPetList", h.AutoPetList)
 	dispatcher.Register("initCB", h.InitCB)
 	dispatcher.Register("initCBByItem", h.InitCBByItem)
 	dispatcher.Register("takeCBQuest", h.TakeCBQuest)
